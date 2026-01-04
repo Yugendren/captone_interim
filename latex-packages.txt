@@ -1,0 +1,47 @@
+# LaTeX Packages Required for Interim Report
+# Install with: sudo tlmgr install $(cat latex-packages.txt | grep -v '^#' | tr '\n' ' ')
+#
+# Note: LaTeX packages are installed system-wide via tlmgr (TeX Live Manager)
+# Unlike Python, LaTeX does not use virtual environments.
+
+# Gantt charts for project timeline
+pgfgantt
+
+# Page layout and landscape pages
+pdflscape
+geometry
+
+# Text positioning (for title page logo)
+textpos
+
+# List customization
+enumitem
+
+# Section/chapter formatting
+titlesec
+
+# Line spacing control
+setspace
+
+# Paragraph spacing
+parskip
+
+# Colors and tables
+xcolor
+
+# Figures and floats
+float
+caption
+graphicx
+
+# Tables
+longtable
+multirow
+array
+
+# Links and PDF features
+hyperref
+
+# TikZ diagrams
+pgf
+tikz

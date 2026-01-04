@@ -1,0 +1,557 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage[parfill]{parskip}   % adds space between paragraphs, removes indent
+\usepackage[absolute,overlay]{textpos}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption} 
+\usepackage{amsmath} % Added for equations
+\usepackage{tikz}    % Added for schematic drawing
+\usepackage{hyperref} % Moved up to be before hypersetup
+
+% Define custom colors
+\definecolor{todocolor}{HTML}{B71C1C} % Dark Red for TODOs
+\definecolor{linkcolor}{HTML}{0000EE} % Standard link blue
+\definecolor{highlightcolor}{HTML}{000000} % Black for Key Terms (User Preference)
+\definecolor{guidecolor}{HTML}{1565C0} % Blue for Guide text
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkcolor,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
+
+% Compact chapter format
+\titleformat{\chapter}[hang]
+  {\normalfont\huge\bfseries}
+  {Chapter \thechapter:}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{10pt}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+% Adjust margins to help meet page counts
+\usepackage{geometry}
+\geometry{
+  top=0.9in,
+  bottom=0.9in,
+  left=0.8in,
+  right=0.8in
+}
+
+% Line spacing
+\linespread{1.2} 
+
+% Packages
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+
+% TODO/Guide/Placeholder commands
+\newcommand{\todo}[1]{\textcolor{todocolor}{\textbf{[TODO: #1]}}}
+\newcommand{\guide}[1]{
+    \begin{center}
+    \fbox{\parbox{0.9\textwidth}{\textcolor{guidecolor}{\small\textbf{GUIDE:} #1}}}
+    \end{center}
+}
+\newcommand{\keyterm}[1]{\textcolor{highlightcolor}{\textbf{#1}}} % Command for highlighting
+
+% Command to create a large placeholder box
+\newcommand{\placeholderfig}[2]{
+    \begin{figure}[H]
+        \centering
+        \fbox{
+            \parbox{0.9\textwidth}{
+                \vspace{#1}
+                \centering 
+                \textbf{\large #2} \\
+                \vspace{1cm}
+                \textit{(Insert Image Here)}
+                \vspace{#1}
+            }
+        }
+        \caption{#2}
+    \end{figure}
+}
+
+% ============================
+% Cover Page
+% ============================
+
+\begin{document}
+\begin{titlepage}
+    \begin{textblock*}{9cm}(6cm,2cm)
+        \IfFileExists{images/sit_logo_placeholder.png}{
+            \includegraphics[width=\linewidth]{images/sit_logo_placeholder.png}
+        }{
+            \centering\fbox{\parbox{8cm}{\vspace{2cm}\centering SIT LOGO PLACEHOLDER\vspace{2cm}}}
+        }
+    \end{textblock*}
+
+    \vspace*{5cm}
+    {\Huge \textbf{Flexible Tactile Sensing System for \\[0.2em]Teaching Lumbar Spinal Manipulation: \\[0.2em]Real-Time Force and Position Feedback\\[0.2em]for Objective Physiotherapy Training}}\\[1.5cm]
+    
+    \vspace*{1cm}
+    \centering    
+    \Large
+    \textbf{RSE4018: Capstone Project Interim Report}\\[0.5cm]
+    
+    \textbf{Student Name:} Yugendren S/O Sooriya Moorthi \\[0.3cm]
+    \textbf{Student ID:} 2201512 \\[0.3cm]
+    \textbf{Programme:} Robotics Systems Engineering (RSE) \\[0.3cm]
+    \textbf{Academic Supervisor:} Dr. Tan Rui Zhen \\[0.3cm]
+    \textbf{Date:} \today
+    
+    \vfill
+\end{titlepage}
+
+% ============================
+% TOC
+% ============================
+{\large
+{
+  \hypersetup{linkcolor=black}
+  \tableofcontents
+}
+}
+
+\newpage
+
+\chapter{Introduction}
+This report documents the technical development of the Flexible Tactile Sensing System. It details the transition from theoretical models to validated hardware, applying key research insights to define the next-stage MVP architecture and the Final Report scope.
+
+\section{Project Overview}
+
+Teaching proper spinal mobilization and manipulation techniques remains a major challenge in physiotherapy education due to the lack of objective feedback. Manual therapy skills require students to apply precise forces (\keyterm{Force Magnitude}) at specific anatomical locations (\keyterm{Position Accuracy}), but these metrics are largely imperceptible to instructors observing from a distance. Traditionally, training relies on subjective feedback—instructors demonstrating on students, or students practicing on peers—which often leads to inconsistent force application and poor technique retention.
+
+Existing technological solutions, such as the \keyterm{SpinalLog}, attempt to bridge this gap by instrumenting spine models with sensors. However, these systems are fundamentally limited by their rigidity; they fail to replicate the compliance, texture, and anatomical variability of real human tissue. This project addresses this critical gap by developing a \keyterm{Flexible Tactile Sensing System}. Unlike rigid simulators, this system utilizes a conformable piezoresistive sensor mat (based on \keyterm{Velostat}) that can be draped over standard mannequins or potentially human subjects. This approach not only provides the necessary objective feedback on force and location but does so while preserving the authentic tactile experience of manual therapy, enabling a more realistic and effective training environment.
+
+\section{Key Engineering Updates}
+Since the initial proposal, the project has transitioned from conceptual design to verified hardware. Critical milestones achieved include:
+
+\begin{itemize}
+    \item \textbf{Topology Selection:} Validated the Grid Matrix topology as the theoretically proven approach for resolving multi-point thumb contacts, accepting the trade-off of higher wiring complexity for necessary spatial accuracy.
+    \item \textbf{Force Calibration Strategy:} Established a hybrid calibration model to map raw sensor data to physical Newtons, specifically targeting the 0--200N force range (covering standard mobilization grades \cite{snodgrass2006manual}).
+    \item \textbf{MVP Development Status:} Successfully validated the scanning logic with a 2x2 MVP (v1) and finalized the architecture for the full-scale A4 MVP (v2), integrating multiplexing to handle high channel counts.
+\end{itemize}
+
+% Force a page break to ensure Intro is exactly 1 page
+\newpage
+
+% ============================
+% Chapter 2: Literature Survey (Pages 2-3)
+% ============================
+\chapter{Literature Survey}
+To establish a robust technical baseline, this review evaluates current commercial and academic solutions in spinal mobilization training. It identifies proven technologies suitable for adaptation while highlighting the critical rigid-body limitations that this project aims to circumvent through a novel flexible sensing approach.
+
+\section{SpinalLog and Rigid Simulators}
+The primary benchmark for this project is the \textit{SpinalLog} system developed by Chacon et al. (University of Melbourne/Deakin University) \cite{chacon2017spinal}. SpinalLog is a tangible user interface (TUI) designed to teach spinal mobilization by providing visual feedback on applied force. It consists of a physical spine model instrumented with load cells at the base to measure the total force exerted by the student.
+
+\textbf{Alignment with Proposed System:}
+Our project shares the same pedagogical intent as SpinalLog: to bridge the gap between subjective demonstration and objective practice. Both systems utilize a Graphical User Interface (GUI) to visualize force data in real-time, allowing students to self-correct their technique. We rely on similar underlying principles of force detection to quantify the "Grade" of mobilization (I--IV).
+
+\textbf{Critique and Limitations:}
+While SpinalLog effectively enables students to visualize their force output, it suffers from significant limitations that our project aims to address:
+\begin{itemize}
+    \item \textbf{Indirect Force Measurement:} SpinalLog measures force at the base of the vertebra model (underneath the springs), rather than at the point of contact (the skin/fingertips). This introduces mechanical damping and fails to capture the exact pressure distribution at the finger interface.
+    \item \textbf{Rigidity and Lack of Realism:} The system uses a rigid plastic spine model. It lacks the soft tissue compliance and skin texture that are critical for palpation. Students practicing on SpinalLog do not learn to navigate the subtle tactile cues of real human backs.
+    \item \textbf{Single-Point Resolution:} By relying on base load cells, the system can calculate a \keyterm{Center of Pressure (CoP)} but cannot resolve multiple distinct contact points (e.g., distinguishing between a thumb reinforcement technique vs. a single pisiform contact).
+    \item \textbf{Limited Spatial Context:} The physical design exposes only the target vertebrae, creating a constrained "rails-on" experience where it is mechanically impossible to press the wrong area. Consequently, the system cannot evaluate a student's ability to correctly palpate and identify the spinal process versus the surrounding paraspinal muscles, a fundamental skill in manual therapy.
+\end{itemize}
+
+\section{Flexible Sensing in Other Domains}
+To overcome the limitations of rigidity, flexible piezoresistive films (e.g., Velostat) have been widely adopted in fields requiring compliance and pressure mapping.
+\begin{itemize}
+    \item \textbf{Robotics (Electronic Skins):} Arrays of piezoresistive sensors provide soft robots with a "sense of touch," enabling them to regulate grip strength on delicate objects without damaging them \cite{shih2020soft}. These "E-Skins" utilize the conformability of conductive polymers to cover curved surfaces, a critical trait for modeling organic shapes.
+    \item \textbf{Human-Centric Monitoring:} The use of Velostat grids---constructed from orthogonal conductive strips sandwiching the piezoresistive film---is a well-documented approach in literature. Giovanelli and Farella \cite{giovanelli2016force} extensively characterized such sensors, validating their use for wearable pressure sensing despite inherent hysteresis. Similarly, Yuan et al. \cite{yuan2023smart} utilized this architecture to create a "Smart Pressure e-Mat" for recognizing complex sleeping postures. These studies confirm the material's durability, low-cost fabrication potential, and ability to map large-area interactions without obstructing movement.
+\end{itemize}
+
+\textbf{Limitations of Current Flexible Solutions:}
+While promising, these "E-Skin" technologies face challenges when applied to medical simulation:
+\begin{itemize}
+    \item \textbf{Force Range Incompatibility:} Velostat offers a wide dynamic range, theoretically capable of sensing forces from light touch to heavy loads. However, most current applications focus on light-touch detection ($<10$N). Few have been successfully characterized for the specific high-force static loads (0--200N) required for spinal mobilization.
+    \item \textbf{Signal Stability:} Velostat contributes to non-linearity, hysteresis, and signal drift over time, requiring robust calibration algorithms to maintain accuracy during prolonged use.
+\end{itemize}
+
+\section{The Need for High-Fidelity Tactile Simulation}
+These findings reveal a distinct gap in existing manual therapy education tools:
+\begin{itemize}
+    \item \textbf{The Problem:} Existing simulators like SpinalLog offer objective force data but lack the anatomical realism necessary to teach palpation. Furthermore, they are prohibitively expensive for mass deployment; creating a teaching tool accessible to every student requires a solution that is significantly cheaper to manufacture.
+    \item \textbf{The Opportunity:} Flexible sensing technology offers the required compliance, spatial resolution, and dynamic force range but has not yet been adapted for high-force manual therapy training.
+\end{itemize}
+
+To bridge this gap, this project overlays a high-density Velostat mat on a realistic mannequin (or human subject), merging the objective force tracking of rigid simulators with the \keyterm{anatomical compliance} of soft robotics. This solution counters the "Limited Spatial Context" limitation by combining high spatial resolution with a 0--200N dynamic range, enabling simultaneous verification of palpation accuracy and mobilization force.
+
+\newpage
+
+% ============================
+% Chapter 3: Ideas and Solutions (Pages 4-7)
+% ============================
+% ============================
+% Chapter 3: System Design and Methodology (Pages 4-7)
+% ============================
+\chapter{System Design Methodology}
+
+
+% --- Part 1: Design (2 Pages) ---
+\section{System Design Considerations}
+Based on the literature gap analysis and further engineering research, the following design decisions were solidified to prioritize spatial resolution and tactile transparency.
+
+\subsection{Grid vs. Triangulation Rationale}
+The choice between a \keyterm{Grid (Matrix) topology} and a \keyterm{Triangulation (Corner-based) topology} (similar to 4-wire resistive touch screens) was critical. Hu \cite{hu2024advantages} provides a comparative analysis of resistive and capacitive technologies, noting that while resistive screens (analogous to Triangulation) are cost-effective and input-versatile (supporting gloved operation), they inherently lack the multi-touch capability required for complex gesture recognition. Similarly, Triangulation was rejected due to fundamental limitations in determining simultaneous Force and Location:
+\begin{enumerate}
+    \item \textbf{Center of Pressure (CoP) Aliasing:} Triangulation algorithms calculate a single centroid of force. If a therapist applies pressure with disparate contact points (e.g., reinforcing one thumb with the other, or using a pisiform contact alongside a stabilizing finger), the system mathematically collapses these into one "ghost" point in the middle. It cannot distinguish between one strong force at the center and two medium forces at the edges.
+    \item \textbf{Force-Location Coupling:} In a triangulation setup, resolving the location depends on the relative distribution of force. This coupling makes it impossible to accurately isolate the specific anatomical landmark being mobilized if the hand contact area is large or irregular.
+\end{enumerate}
+In contrast, a \textbf{Grid Matrix} approach scans each node independently. This provides a "pressure map" image, allowing the system to resolve multiple distinct contact points and accurately measure the force at the exact spinal segment, regardless of hand placement technique.
+
+\textbf{Limitations of the Grid Approach:}
+Despite its superior resolution, the matrix topology introduces significant engineering challenges:
+\begin{itemize}
+    \item \textbf{Wiring Complexity:} A grid requires $N+M$ connections (Rows + Columns). For an 8x8 array, this means 16 distinct traces, whereas triangulation only requires 4 wires regardless of size. This significantly increases the required port count and number of mechanical failure points, particularly at the connector interface where movement-induced stress is highest.
+    \item \textbf{Assembly Difficulty:} Fabricating a flexible matrix manually using copper foil is labor-intensive and prone to alignment errors. Industrial automation of individual strip placement is challenging; a more scalable approach is to cut the entire electrode pattern from a single large sheet of copper foil (e.g., using a vinyl cutter), ensuring inherent alignment and consistency compared to laying individual copper strips.
+\end{itemize}
+
+
+\subsection{Sensor Layer Architecture Considerations}
+Achieving the balance between sensor durability, signal integrity, and tactile transparency is the central mechanical challenge. The sensor assembly must be thin enough that it does not obscure the anatomical landmarks of the spine (spinous processes) from the therapist's palpation.
+\begin{itemize}
+    \item \textbf{Tactile Transparency Goal:} The system aims for a tactile feel superior to wearing a thick glove. If the sensor stack becomes too thick or rigid, it defeats the purpose of "hands-on" training, and a haptic glove solution would have been preferable. Thus, total thickness is constrained to $<1mm$ (subject to adjustment based on user testing to maximize palpation sensitivity).
+    \item \textbf{Structural Integrity (Intermediate Layer):} Velostat is a thin thermoplastic film (0.1mm) and is prone to tearing under shear forces. Simply adhering copper foil directly can lead to delamination during bending. To address this, a thin, flexible intermediate substrate (e.g., Kapton tape or Acetate sheet) is employed as a "backbone". This layer supports the copper traces, preventing fracture during flexion, and acts as the primary mechanical interface that absorbs the shear stress from the user's touch.
+    \item \textbf{Outer Layer (Human Interface):} Since this device is intended for use on human subjects (students/patients), the outermost layer faces conflicting requirements:
+    \begin{itemize}
+        \item \textbf{Hygiene \& Comfort:} Must be cloth-like or soft-touch silicone to feel comfortable on bare skin while being resistant to sweat and oils, ensuring it is easy to clean and sanitize between uses.
+        \item \textbf{ESD Protection:} Rubbing against skin generates significant triboelectric charge (static). An insulating, anti-static fabric layer is essential to prevent ESD from frying the microcontroller.
+        \item \textbf{Shear Reduction:} A low-friction outer surface helps preventing the mat from bunching up under the therapist's thumbs.
+    \end{itemize}
+\end{itemize}
+
+
+
+
+% --- Part 2: Implementation (2 Pages) ---
+
+\section{Implementation Considerations}
+
+\subsection{2x2 Grid Proof of Concept (MVP v1)}
+To validate the sensing principle, a 4-pixel (2x2) array was constructed using the \keyterm{scanning matrix logic}. This initial version utilized $1cm$ wide copper traces (approximating human finger width) to test basic connectivity and piezoresistive response.
+
+% SIDE BY SIDE FIGURES FOR POC
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{images/mvpv1_capstone.jpg}
+        \caption{Physical Prototype}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        % TikZ Schematic
+        \begin{tikzpicture}[scale=0.85]
+            % Bounding Box (Extended to fit everything)
+            \draw[black, thin] (-2.0, -1.0) rectangle (4.2, 4.5);
+
+            % Columns (Vertical, Orange) - Bottom Layer
+            \filldraw[fill=orange!30, draw=orange!80, thick] (0,-0.5) rectangle (1.0, 3.5);
+            \filldraw[fill=orange!30, draw=orange!80, thick] (1.1,-0.5) rectangle (2.1, 3.5);
+            
+            % Velostat (Solid Black) - Middle Layer
+            \filldraw[fill=black, draw=none] (-0.2, 0.3) rectangle (2.3, 2.8);
+            \node[black, font=\scriptsize, align=left] at (3.3, 2.8) {Velostat};
+
+            % Rows (Horizontal, Blue, Semi-transparent) - Top Layer
+            \filldraw[fill=blue!30, draw=blue!80, thick, fill opacity=0.5] (-0.5, 0.5) rectangle (3.0, 1.5);
+            \filldraw[fill=blue!30, draw=blue!80, thick, fill opacity=0.5] (-0.5, 1.6) rectangle (3.0, 2.6);
+            
+            % Column Dimensions (Top)
+            % 10mm label shifted left to avoid crowding with 1mm
+            \draw[|<->|, >=latex] (0, 3.7) -- (1.0, 3.7) node[midway, above, font=\tiny, xshift=-2mm] {10mm};
+            \draw[|<->|, >=latex] (1.0, 4.0) -- (1.1, 4.0) node[midway, above, font=\tiny] {\scalebox{0.8}{1mm}}; 
+            \draw[thin, gray] (1.0, 3.5) -- (1.0, 4.0); % Witness line
+            \draw[thin, gray] (1.1, 3.5) -- (1.1, 4.0); % Witness line
+            
+            % Row Dimensions (Right Side)
+            \draw[|<->|, >=latex] (3.2, 0.5) -- (3.2, 1.5) node[midway, right, font=\tiny] {10mm};
+            \draw[|<->|, >=latex] (3.5, 1.5) -- (3.5, 1.6) node[midway, right, font=\tiny] {\scalebox{0.8}{1mm}}; 
+            \draw[thin, gray] (3.0, 1.5) -- (3.5, 1.5); % Witness line
+            \draw[thin, gray] (3.0, 1.6) -- (3.5, 1.6); % Witness line
+            
+            % Labels
+            \node[orange!90, font=\small] at (0.5, -0.8) {Col 1};
+            \node[orange!90, font=\small] at (1.6, -0.8) {Col 2};
+            \node[blue!90, font=\small] at (-1.2, 1.0) {Row 1};
+            \node[blue!90, font=\small] at (-1.2, 2.1) {Row 2};
+        \end{tikzpicture}
+        \caption{Schematic of the Grid Design}
+    \end{subfigure}
+    \caption{2x2 Proof of Concept Setup showing (a) the physical sensor connection and (b) the grid design schematic.}
+\end{figure}
+
+\textbf{Testing Results:}
+Initial testing confirmed that the matrix scanning architecture functions correctly. The system reliably outputs 12-bit ADC values ranging from 0 (no pressure) to 4095 (saturation) in response to touch. While this verifies the electrical connectivity and piezoresistive effect, these raw integer values are abstract. To be clinically useful for spinal mobilization, they must be accurately mapped to physical force units (Newtons), necessitating the calibration methodology detailed below.
+
+\subsection{Force Calibration Methodology}
+Determining the actual applied force (Newtons) from the raw 12-bit ADC values (0–4095) is a critical challenge. Three distinct approaches were evaluated:
+
+\textbf{Method 1: Theoretical Derivation} \\
+The theoretical force is derived from the raw ADC value as follows:
+
+\begin{enumerate}
+    \item \textbf{ADC to Voltage:} Convert the 12-bit ADC reading ($D_{ADC}$) to an analog voltage ($V_{out}$), given the system reference voltage ($V_{ref} = 3.3V$) and 12-bit resolution ($2^{12} = 4096$ levels).
+    \begin{equation}
+        V_{out} = D_{ADC} \times \frac{3.3V}{4096}
+    \end{equation}
+
+    \item \textbf{Voltage to Resistance:} Using the voltage divider principle with a fixed pull-down resistor of $1k\Omega$ ($R_{fixed} = 1000\Omega$), solve for the sensor resistance ($R_{s}$).
+    \begin{equation}
+        V_{out} = 3.3V \cdot \frac{1000}{R_{s} + 1000} \implies R_{s} = 1000 \cdot \left( \frac{3.3V}{V_{out}} - 1 \right)
+    \end{equation}
+
+    \item \textbf{Resistance to Force:} Velostat exhibits a piezoresistive behavior where Conductance ($G = 1/R_{s}$) is roughly proportional to the applied force ($F$).
+    \begin{equation}
+        F \approx k \cdot \frac{1}{R_{s}} \quad \text{(where } k \text{ is a material-specific constant)}
+    \end{equation}
+\end{enumerate}
+
+However, pure theoretical calculation is often inaccurate due to:
+\begin{itemize}[noitemsep]
+    \item Non-linearity of Velostat in the low-force region.
+    \item Hysteresis and creep deformation of the substrate.
+\end{itemize}
+
+\textbf{Method 2: Empirical "Brute Force" Mapping} \\
+This approach involves applying known calibrated weights (e.g., 200g, 500g, 1kg) to the sensor and recording the raw ADC output. This generates a direct lookup table or curve. While accurate for static loads, it can be time-consuming to map every possible force value.
+
+\textbf{Method 3: Hybrid Calibration (Proposed)} \\
+The optimal strategy combines both methods to achieve high accuracy without excessive manual labor. We first employ \keyterm{Empirical Testing} with known weights to generate a set of "ground truth" data points. These points are then used to \keyterm{tune} the \keyterm{Theoretical Model}---specifically, to calculate the actual material constant $k$ and non-linearity factors for the specific batch of Velostat used. This results in a calibrated equation that fits the real-world behavior, ensuring accuracy across the full 0--200N range.
+
+\subsection{A4 Size Grid (MVP v2)}
+The full-scale prototype targets an A4-sized sensing area to cover the lumbar spine (L1--L5). This expanded form factor will serve as the primary testbed for validating the system's spatial resolution and force accuracy under realistic clinical conditions.
+
+\begin{table}[H]
+\centering
+\caption{MVP v2 Grid Specifications}
+\vspace{0.2cm}
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Axis} & \textbf{Dim} & \textbf{Lines} & \textbf{Pitch} & \textbf{Interface} & \textbf{Nodes} & \textbf{MCU Pins} & \textbf{Scan Rate} \\
+\hline
+Rows & 297mm & 49 & \multirow{2}{*}{6mm} & ADC & \multirow{2}{*}{1715} & \multirow{2}{*}{$\sim$15--20} & \multirow{2}{*}{$\geq$2 Hz} \\
+\cline{1-3} \cline{5-5}
+Columns & 210mm & 35 & & GPIO & & & \\
+\hline
+\end{tabular}
+\end{table}
+\textit{Note: Pitch (6mm) is derived from 5mm copper foil traces + 1mm spacing gap. Actual row/column count may be reduced based on testing and L1--L5 lumbar coverage requirements.}
+
+\textit{Refer to Appendix \ref{app:schematics} for a detailed diagram of the A4 grid architecture.}
+
+\textbf{Key Implementation Challenges:}
+\begin{itemize}[noitemsep]
+    \item \textbf{Multiplexing Complexity:} Coordinating 12 cascaded 74VHC4051 multiplexers requires distinct handling logic: 7 units multiplex the 49 analog Rows into the MCU's ADC, while 5 units sequentially drive the 35 digital Columns via GPIO.
+    \item \textbf{Scan Speed:} Scanning all 1715 nodes within a 500ms window ($\geq$2 Hz) demands efficient ADC sampling and minimal software overhead to ensure real-time feedback during therapy sessions.
+    \item \textbf{Layer Assembly:} Establishing reliable electrical contact across the large-area sensor necessitates precise alignment and bonding of the three core layers (Column electrodes, Velostat, Row electrodes) without introducing air gaps or mechanical slippage.
+\end{itemize}
+
+
+
+\newpage
+
+% ============================
+% Chapter 4: Project Summary (1 Page)
+% ============================
+\chapter{Conclusion and Future Work}
+
+
+\section{Status and Schedule}
+The project schedule aligns with the proposal. The development of the A4 prototype is on track for completion by mid-January, followed by ESP32 WiFi integration. Concurrently, the Final Report is being drafted alongside development to capture observations and build a comprehensive document incrementally, rather than compiling all content close to the deadline.
+
+\begin{table}[H]
+\centering
+\caption{Key Milestones Status}
+\vspace{0.3cm}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Milestone} & \textbf{Target Date} & \textbf{Status} \\
+\hline
+Proposal Submission & Sep 2025 & \textcolor{green}{Completed} \\
+\hline
+2x2 PoC & Nov 2025 & \textcolor{green}{Completed} \\
+\hline
+A4 Prototype Fab & Jan 2026 & \textbf{\textcolor{orange}{In Progress}} \\
+\hline
+WiFi Integration & Feb 2026 & \textcolor{red}{To Do} \\
+\hline
+Final Report & Apr 2026 & \textcolor{red}{To Do} \\
+\hline
+\end{tabular}
+\end{table}
+
+Furthermore, the project risk assessment remains unchanged from the initial proposal, as no new significant safety factors have emerged during the interim development phase.
+
+\section{Outline of Final Report}
+The Final Report will serve as a comprehensive documentation of the complete, validated system, expanding upon this interim foundation to cover full-scale implementation. It will systematically verify all design considerations outlined in this report, presenting empirical test results to validate these engineering choices. Key deliverables will include:
+
+\begin{itemize}
+    \item \textbf{Full-Scale Fabrication \& Assembly:} Detailed process for manufacturing the A4-sized sensor mat, including layer assembly and electrode alignment for the sensor matrix.
+    \item \textbf{System Characterization:} In-depth statistical analysis of sensor performance across the sensor matrix, quantifying linearity, hysteresis, and drift against the calibrated physiological force range.
+    \item \textbf{Signal Processing \& Visualization:} Documentation of the firmware algorithms (e.g., Kalman filtering) used to stabilize readings, and the development of the real-time heatmap GUI for clinical feedback.
+    \item \textbf{Validation \& User Testing:} Results from trials with physiotherapy students/experts to assess the system's ability to accurately detect user hand presses and algorithmically map them to specific spinal segments using a pre-calibration step.
+\end{itemize}
+
+\vspace{0.5cm}
+
+\appendix
+\chapter{Appendix}
+\label{app:schematics}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.87]
+        % --- Left Side: Lumbar Spine Image (already has L1-L5 labels) ---
+        \node[anchor=east] (spine) at (0, 5) {
+            \includegraphics[height=5cm]{images/lumbarl1tol5.jpg}
+        };
+        
+        % --- Right Side: A4 Grid Schematic (LARGER than spine image) ---
+        % A4 Bounding Box (scaled representation, larger to show coverage)
+        \draw[black, thick] (1.5, -1) rectangle (7, 10);
+        \node[font=\scriptsize, above] at (4.25, 11.0) {A4 Sensor Mat (210 $\times$ 297 mm)};
+        
+        % Row lines (horizontal) - First 3 with dimensions
+        \fill[blue!30] (1.6, 9.0) rectangle (6.9, 9.4);
+        \node[font=\tiny, left] at (1.4, 9.2) {Row 1};
+        \fill[blue!30] (1.6, 8.3) rectangle (6.9, 8.7);
+        \node[font=\tiny, left] at (1.4, 8.5) {Row 2};
+        \fill[blue!30] (1.6, 7.6) rectangle (6.9, 8.0);
+        \node[font=\tiny, left] at (1.4, 7.8) {Row 3};
+        
+        % Row dimension annotations (right side)
+        \draw[|<->|, >=latex] (7.3, 8.3) -- (7.3, 8.7) node[midway, right, font=\tiny] {5mm};
+        \draw[|<->|, >=latex] (7.6, 8.7) -- (7.6, 9.0) node[midway, right, font=\tiny] {1mm};
+        
+        % Ellipsis for rows (SPACED DOTS, CENTERED)
+        \node[font=\Large] at (4.25, 6.5) {\textbf{.}};
+        \node[font=\Large] at (4.25, 5.5) {\textbf{.}};
+        \node[font=\Large] at (4.25, 4.5) {\textbf{.}};
+        
+        % Last row
+        \fill[blue!30] (1.6, -0.6) rectangle (6.9, -0.2);
+        \node[font=\tiny, left] at (1.4, -0.4) {Row 49};
+        
+        % Column lines (vertical) - First 3
+        \fill[orange!30] (1.8, -0.8) rectangle (2.2, 9.5);
+        \fill[orange!30] (2.5, -0.8) rectangle (2.9, 9.5);
+        \fill[orange!30] (3.2, -0.8) rectangle (3.6, 9.5);
+        
+        % Column labels (OFFSET below bounding box to avoid overlap)
+        \node[font=\tiny, below] at (2.0, -1.2) {Col 1};
+        \node[font=\tiny, below] at (2.7, -1.2) {Col 2};
+        \node[font=\tiny, below] at (3.4, -1.2) {Col 3};
+        
+        % Column dimension annotations (top, OFFSET UP)
+        \draw[|<->|, >=latex] (1.8, 10.3) -- (2.2, 10.3) node[midway, above, font=\tiny] {5mm};
+        \draw[|<->|, >=latex] (2.2, 10.6) -- (2.5, 10.6) node[midway, above, font=\tiny] {1mm};
+        
+        % Ellipsis for columns (OFFSET DOWN)
+        \node[font=\huge] at (4.8, 2.0) {\textbf{$\cdots$}};
+        
+        % Last column
+        \fill[orange!30] (6.4, -0.8) rectangle (6.8, 9.5);
+        \node[font=\tiny, below] at (6.6, -1.2) {Col 35};
+        
+        % --- Connecting Lines (Vertical arrow L1 to L5, then 2 horizontal dotted lines) ---
+        % Vertical arrow on spine side (from L1 height to L5 height)
+        \draw[thick, <->, >=latex] (0.3, 7.0) -- (0.3, 2.0);
+        \node[font=\tiny, right] at (0.4, 4.5) {L1--L5};
+        
+        % Horizontal dotted line from L1 to top of grid (OFFSET DOWN)
+        \draw[dashed, gray, thick] (0.3, 7.0) -- (1.6, 7.0);
+        % Horizontal dotted line from L5 to bottom of grid
+        \draw[dashed, gray, thick] (0.3, 2.0) -- (1.6, 2.0);
+        
+        % Legend
+        \node[font=\scriptsize, align=left] at (4.25, -2.0) {Rows = ADC (Blue) | Columns = GPIO (Orange)};
+    \end{tikzpicture}
+    \caption{Placement of the A4 Sensor Mat over the Lumbar Spine (L1--L5), showing the grid architecture with 49 rows and 35 columns. Each electrode strip is 5mm wide with 1mm gaps. Wires are routed along the mat edges to preserve tactile transparency \cite{flintrehab_lumbar}.}
+    \label{fig:lumbar_placement}
+\end{figure}
+
+
+% New figure: Measurement points on spine (using 3point on spine.jpg)
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=5cm]{images/3point on spine.jpg}
+    \caption{Cross-section of a lumbar vertebra showing key anatomical structures. The spinous process is the primary palpable landmark detected via the sensor mat during mobilization \cite{earthslab_lumbar}.}
+    \label{fig:measurement_points}
+\end{figure}
+
+% ============================
+% References
+% ============================
+\renewcommand{\bibname}{References}
+\addcontentsline{toc}{chapter}{References}
+\begin{thebibliography}{9}
+
+\bibitem{chacon2017spinal}
+D. A. Chacon, E. Velloso, T. Hoang, and K. Wolf, 
+``SpinalLog: Visuo-Haptic Feedback in Musculoskeletal Manipulation Training,'' 
+in \textit{Proceedings of the Australian Computer-Human Interaction Conference (OzCHI '17)}, Brisbane, Australia, 2017, pp. 332--341.
+
+\bibitem{tiensuu2020flexible}
+H. Tiensuu et al., 
+``Flexible pressure sensors for medical applications,'' 
+\textit{Sensors and Actuators A: Physical}, vol. 306, p. 111959, 2020.
+
+\bibitem{shih2020soft}
+B. Shih, D. Shah, J. Li, et al., 
+``Electronic skins and machine learning for intelligent soft robots,'' 
+\textit{Science Robotics}, vol. 5, no. 41, 2020.
+
+\bibitem{roque2021flexible}
+G. Roque et al., 
+``Textile-based flexible sensors for gait analysis: a review,'' 
+\textit{Journal of Fashion Technology \& Textile Engineering}, vol. 9, no. 3, 2021.
+\bibitem{yuan2023smart}
+L. Yuan, Y. Wei, and J. Li,
+``Smart Pressure e-Mat for Human Sleeping Posture and Dynamic Activity Recognition,''
+arXiv preprint arXiv:2305.11367, 2023.
+
+\bibitem{dmc_touch}
+DMC Co., Ltd.,
+``Technologies of Touchscreen (Analog 4-wire Resistive),''
+[Online]. Available: https://www.dush.co.jp/english/museum/touchscreens/technologies/4-wire.asp. [Accessed: Jan. 2026].
+\bibitem{snodgrass2006manual}
+S. J. Snodgrass, D. A. Rivett, and V. J. Robertson,
+``Manual forces applied during posterior-anterior spinal mobilization: a review of the evidence,''
+\textit{Manual Therapy}, vol. 11, no. 1, pp. 4--16, 2006.
+
+\bibitem{hu2024advantages}
+R. Hu,
+``The advantages and comparison of resistive touch screens and capacitive touch screens,''
+\textit{ResearchGate}, Jan. 2024.
+
+\bibitem{giovanelli2016force}
+D. Giovanelli and E. Farella,
+``Force Sensing Resistor and Evaluation of Technology for Wearable Body Pressure Sensing,''
+\textit{Journal of Sensors}, vol. 2016, 2016.
+
+\bibitem{flintrehab_lumbar}
+Flint Rehab,
+``Lumbar Spine Injury: Understanding, Treating, and Recovering,''
+[Online]. Available: https://www.flintrehab.com/lumbar-spine-injury/. [Accessed: Jan. 2026].
+
+\bibitem{earthslab_lumbar}
+Earth's Lab,
+``Lumbar Vertebrae,''
+[Online]. Available: https://www.earthslab.com/anatomy/lumbar-vertebrae/. [Accessed: Jan. 2026].
+
+\end{thebibliography}
+
+\end{document}
